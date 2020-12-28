@@ -60,10 +60,14 @@ Modify apps/current_app/samplertcservice.js:
 ```
 var preference = {isp: 'isp', region: 'external'};
 
+......
+
 /////////////////////////////
 //sampleserviceid and sampleservicekey should be the sampleserviceid and sampleservicekey printed on console when you run ./bin/init.sh on device A
 /////////////////////////////
 iceREST.API.init("sampleserviceid", "sampleservicekey", "https://192.168.1.3:3000/",false);
+
+......
 
 var cipher = require('./cipher');
 cipher.unlock(cipher.k, 'cert/.woogeen.keystore', function cb(err, obj) {
