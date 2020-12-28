@@ -2,7 +2,7 @@ In some cases, you may need to deploy OWT server so that clients from both inter
 ## 1. Introduction
 Clients will directly communicate with 3 types of OWT server modules: **portal**, **access agents**(webrtc-agent/streaming-agent/sip-agent) and **webapp sample**(you can customize your own webapp).  
 **portal:** The signaling server, handling service requests from Socket.IO clients.  
-**access agents:** There are 3 types of access agents in OWT server, including webrtc-agent, streaming-agent and sip-agent. Currently we don't support to deploy sip-agent in internal network while access from external network. For streaming-agent, OWT server always works as streaming client and is triggered by REST API, no need to configure the network mapping as a service. For webrtc-agent, we do provide configurations for internal and external network addresses mapping. So in this article, the access agents only refer to webrtc-agent.
+**access agents:** There are 3 types of access agents in OWT server, including webrtc-agent, streaming-agent and sip-agent. Currently we don't support to deploy sip-agent in internal network while access from external network. For streaming-agent, OWT server always works as streaming client and is triggered by REST API, no need to configure the network mapping as a service. For webrtc-agent, we do provide configurations for internal and external network addresses mapping. So in this article, the access agents only refer to webrtc-agent.  
 **webapp sample:** The sample web application for reference, users should use their own application server.
 ## 2. Deployment
 ### 2.1 Environment  
