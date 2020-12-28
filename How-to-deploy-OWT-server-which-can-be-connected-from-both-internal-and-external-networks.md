@@ -58,7 +58,15 @@ maxport = 21000
 ```
 Modify apps/current_app/samplertcservice.js:
 ```
-var preference = {isp: 'isp', region: 'external'};
+app.post('/tokens', function(req, res) {
+  'use strict';
+  var room = req.body.room || sampleRoom,
+    user = req.body.user,
+    role = req.body.role;
+
+    //Note: The actual *ISP* and *region* information should be retrieved from the *req* object and filled in the following 'preference' data.
+    var preference = {isp: 'isp', region: 'external'};
+    icsREST.API.createToken(room, username, role, preference, function(token) {
 
 ......
 
