@@ -1,8 +1,11 @@
 In some cases, you may need to deploy OWT so that clients from internal network and external network to access to OWT server. Here is a introduction on how to implement this requirement.
 ## 1. Introduction
 Clients will directly communicate with 3 OWT modules: portal, access agents(webrtc-agent/streaming-agent/sip-agent) and webapp sample(you can customize your own webapp). 
+
 Portal: The signaling server, handling service requests from Socket.IO clients.
+
 Access agents: There are 3 types of access agents in OWT to add streams in and out OWT: webrtc-agent, streaming-agent and sip agent. Currently for deploy OWT in internal network and clients from external network connect to OWT scenario, we don't have related configuration for sip agent, so sip clients from external network cannot access to OWT server deployed in internal network. We don't need extra configurations for streaming agent, because OWT can add streaming (RTSP/RTMP streams) in/out cross network. For webrtc-agent, we provide network settings for cross network scenario. So in this page, for access agent cross network configuration, we will mainly focus on webrtc agent.
+
 webapp sample: The sample web application for reference, users should use their own application server
 
 ## 2. Deployment
