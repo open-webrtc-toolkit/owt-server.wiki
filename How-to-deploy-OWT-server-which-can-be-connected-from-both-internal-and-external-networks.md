@@ -1,13 +1,12 @@
-In some cases, you may need to deploy OWT so that clients from internal network and external network can access to OWT server. Here is a introduction on how to implement this requirement.
+In some cases, you may need to deploy OWT server so that clients from both internal network and external networks can access. Here is a brief introduction on how to achieve this goal.
 ## 1. Introduction
-Clients will directly communicate with 3 OWT modules: **portal**, **access agents**(webrtc-agent/streaming-agent/sip-agent) and **webapp sample**(you can customize your own webapp).  
+Clients will directly communicate with 3 types of OWT server modules: **portal**, **access agents**(webrtc-agent/streaming-agent/sip-agent) and **webapp sample**(you can customize your own webapp).  
 **portal:** The signaling server, handling service requests from Socket.IO clients.  
-**access agents:** There are 3 types of access agents in OWT to add streams in and out OWT: webrtc-agent, streaming-agent and sip agent.  
-Currently for deploy OWT in internal network and clients from external network connect to OWT scenario, we don't have related configuration for sip agent, so sip clients from external network cannot access to OWT server deployed in internal network. We don't need extra configurations for streaming agent, because OWT can add streaming (RTSP/RTMP streams) in/out cross network. For webrtc-agent, we provide network settings for cross network scenario. So in this page, for access agent cross network configuration, we will mainly focus on webrtc agent.  
-**webapp sample:** The sample web application for reference, users should use their own application server  
+**access agents:** There are 3 types of access agents in OWT server, including webrtc-agent, streaming-agent and sip-agent. Currently we don't support to deploy sip-agent in internal network while access from external network. For streaming-agent, OWT server always works as streaming client and is triggered by REST API, no need to configure the network mapping as a service. For webrtc-agent, we do provide configurations for internal and external network addresses mapping. So in this article, the access agents only refer to webrtc-agent.
+**webapp sample:** The sample web application for reference, users should use their own application server.
 ## 2. Deployment
 ### 2.1 Environment  
-Assume that there are 2 devices in local environment used to deploy OWT server, one device can only access to internal network and the other device can both access to internal and external network, and device info is listed:  
+Assume that there are 2 devices in local environment used to deploy OWT server, one device can only access to internal network and the other device can both access to internal and external network. The devices' info is listed as example:  
 **device A:** internal ip: 192.168.1.3 internal network access only, rabbitmq and mongodb are launched on this device.  
 **device B:** internal ip: 192.168.1.5, external ip:10.232.2.4 and the network interface for external ip is eth0. external network exposed TCP port:33004, 38080. External network exposed UDP port range: 20000-21000 
 ### 2.2 Configure rabbitmq and mongodb
