@@ -8,7 +8,7 @@ Clients will directly communicate with 3 types of OWT server modules: **portal**
 ### 2.1 Environment  
 Assume that there are 2 devices in local environment used to deploy OWT server, one device can only access to internal network and the other device can both access to internal and external network. The devices' info is listed as example:  
 **device A:** internal ip: 192.168.1.3 internal network access only, rabbitmq and mongodb are launched on this device.  
-**device B:** internal ip: 192.168.1.5, external ip:10.232.2.4 and the network interface for external ip is eth0. external network exposed TCP port:33004, 38080. External network exposed UDP port range: 20000-21000 
+**device B:** internal ip: 192.168.1.5, external ip:10.232.2.4 and the network interface for external ip is eth0. external network exposed TCP port:33004, 38080. External network exposed UDP port range: 20000-21000， this range is just an example, you can adjust the exposed UDP port range depends on the business requirement.
 ### 2.2 Configure rabbitmq and mongodb
 rabbitmq and mongodb service are launched on device A, OWT modules on device B need to connect to rabbitmq and mongodb service on device A too, so we need to modify rabbitmq and mongodb configuration so that they can be accessed from remote host with default account:  
 Configure rabbitmq following https://www.rabbitmq.com/access-control.html#loopback-users  
