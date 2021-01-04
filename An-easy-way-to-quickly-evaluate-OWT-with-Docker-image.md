@@ -31,7 +31,10 @@ docker exec -it owt bash
 cd /home
 ./launch.sh
 ```
-Then you can open tab in Chrome browser with "https://serverip:3004?forward=true" to check the server. If everything works well, then there will be a local stream display up in the page and subscribed remote forward stream down in the page.  
+Then you can open tab in Chrome browser with "https://serverip:3004?forward=true" to evaluate the server. 
+ 
+OWT is using a self-signed certificate in the package by default, so you need to manually allow the certificate in browser. We have self-signed certificate for sample server and WebRTC signaling server, so you need to click twice on the browser. Click "Advanced" and allow serverip to go, then a second link hint will display in page and click it to allow the second self-signed certificate in browser.  
+If everything works well, then there will be a local stream display up in the page and subscribed remote forward stream down in the page.  
 OWT sample web page will download ```jquery-3.2.1.min.js``` and ```socket.io.js``` files from internet, for network that cannot successfully download these 2 files following errors will print on Chrome console:
 ```
 index.js:52 Uncaught (in promise) ReferenceError: $ is not defined
