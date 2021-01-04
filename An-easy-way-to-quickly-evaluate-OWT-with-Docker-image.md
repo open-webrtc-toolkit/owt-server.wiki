@@ -2,13 +2,13 @@ In this article, we will introduce how to quickly evaluate OWT with Docker image
 ## 1. Using Docker image in DockerHub.
 We have uploaded 5 OWT Docker images to DockerHub(based on latest 4.3.x release), including 4 OWT running environment images with OWT package inside and one OWT building environment with OWT 4.3.x source code inside: 
  
-**4 OWT running environment images:**  
+**OWT running environment images:**  
 [xeon-ubuntu1804-service-owt](https://hub.docker.com/r/openvisualcloud/xeon-ubuntu1804-service-owt): OWT ubuntu 18.04 docker image without hardware accelerating related software installed.  
 [xeon-centos76-service-owt](https://hub.docker.com/r/openvisualcloud/xeon-centos76-service-owt): OWT centos 7.6 docker image without hardware accelerating related software installed.  
 [xeone3-ubuntu1804-service-owt](https://hub.docker.com/r/openvisualcloud/xeone3-ubuntu1804-service-owt): OWT ubuntu 18.04 docker image with hardware accelerating related software.  
 [xeone3-centos76-service-owt](https://hub.docker.com/r/openvisualcloud/xeone3-centos76-service-owt): OWT centos 7.6 docker image with hardware accelerating related software installed.
 
-**1 OWT building environment with OWT source code inside:**  
+**OWT building environment with OWT source code inside:**  
 [xeon-ubuntu1804-service-dev](https://hub.docker.com/r/openvisualcloud/xeon-ubuntu1804-service-dev): OWT ubuntu 18.04 docker image with necessary dependencies installed for building OWT package, OWT 4.3.x source code is included.
 
 We will use **xeon-ubuntu1804-service-owt** image here to introduce how to quickly setup OWT server.
@@ -64,3 +64,19 @@ docker cp socket.io.js owt:/home/owt/extras/basic_example/public/scripts/
 docker cp jquery-3.2.1.min.js owt:/home/owt/extras/basic_example/public/scripts/
 ```
 Then refresh Chrome tab and then you can see your local stream and subscribed remote forward stream.
+
+## 1.3 Build OWT package 
+If you want to develop your own feature based on OWT source code, you can follow steps below to develop based on 4.3.x OWT source code:
+```
+docker pull openvisualcloud/xeon-ubuntu1804-service-dev
+docker run -itd --net=host --name=owtbuild openvisualcloud/xeon-ubuntu1804-service-dev bash
+docker exec -it owtbuild bash
+cd /home/owt-server
+####Modify your code
+./scripts/build.js -t mcu -r -c
+./scripts/pack.js -f -i -p ../owt-client-javascript/dist/samples/conference/
+cd dist
+./bin/init-all.sh
+./bin/start-all.sh
+```
+Then you can open chrome to test your modified feature. Make sure js files can be downloaded as **1.2** shows
