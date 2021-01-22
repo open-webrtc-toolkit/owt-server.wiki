@@ -59,8 +59,50 @@ let layoutchangeListener = (event) => {
 
 stream.addEventListener('layoutchange', layoutchangeListener);
 ```
-###
+### 2. Calculate forward stream id of clicking point
+Assume that ```mixVideo``` is the div element id for the remote mixed stream video display in the web page, and the layout info is:
+```
+layout: Array(1)
+        0:
+          region:
+            area: {left: "0/2", top: "0/2", width: "1/2", height: "1/2"}
+```
+First you can get the width and height of the div element for the video display:  
+```
+var videoElement = document.getElementById("mixVideo");
+var displayWidth = videoElement.clientWidth;
+var displayHeight = videoElement.clientHeight;
+```
+Then you can get the mixed stream layout info of pixel info:
+```
+var region0.left = videoElement.clientWidth * 0/2; 
+var region0.right = region0.left + videoElement.clientWidth * 1/2;
+var region0.top = videoElement.clientHeight * 0/2;
+var region0.down = region0.top + videoElement.clientHeight * 1/2;
+```
+Get click cursor position by adding div click event listen as:
+```
+$(`#${elementID}`).click(function(e) {
+   var x = e.offsetX;
+   var y = e.offsetY;
+   var index = 0;
+   console.log("Click on position x:", x, " y:", y);
+   //====================
+   //Compare position with layout position and get the layout index of the clicking point
+   for ( var i in regions) {
+     if( x > regions[i].left && y < regions[i].top && x < region0.right && y > regions[i].down){
+       index = i;
+     }
+   }   
+   //====================
+});
+
+```
+We can know which stream participant is clicking:
+```
+var clickStreamId = layout[index].stream
+``` 
+Now you can hide your mixed stream view div and subscribe the forward stream ```clickStreamId``` and full screen the subscribed forward stream view.  
 
 
-Assume that ```mixVideo``` is the div element id for the remote mixed stream video in the web page.
 
