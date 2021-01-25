@@ -1,4 +1,4 @@
-In video conference, there is a common scenario: When entering room, a mixed stream of all the participants will display and then you double click on one participant in the mixed stream and hope to see this specified stream in a large scale. We will introduce how to implement this scenario in OWT in this article.
+In video conference, there is a common scenario: When entering room, a mixed stream of all the participants will display and then you double click on one participant in the mixed stream and hope to see this specified stream in a large scale. We will introduce how to implement this scenario in OWT in this article and take web app as an example in the following introduction.
 
 ### 1. Mixed stream view layout
 #### 1.1 How to set mixed stream view layout
@@ -24,31 +24,23 @@ And layout info is listed in the restful response ```response.info.layout```
             area: {left: "0/2", top: "0/2", width: "1/2", height: "1/2"}
             id: "1"
             shape: "rectangle"
-          __proto__: Object
           stream: "5cafce081a3e4d84bb5b7151ab5bb00d"
-        __proto__: Object
        1:
          region:
            area: {left: "1/2", top: "0/2", width: "1/2", height: "1/2"}
            id: "2"
            shape: "rectangle"
-         __proto__: Object
          stream: "ca8e50d736e9430093dd73bfaca108d3"
-       __proto__: Object
       2:
         region:
           area: {left: "0/2", top: "1/2", width: "1/2", height: "1/2"}
           id: "3"
           shape: "rectangle"
-          __proto__: Object
-        __proto__: Object
      3:
        region:
          area: {left: "1/2", top: "1/2", width: "1/2", height: "1/2"}
          id: "4"
          shape: "rectangle"
-       __proto__: Object
-     __proto__: Object
      length: 4
 ```
 You can check this info once participant joins the room, and the layout info will change when there is new stream added/deleted from the mixed view. In this case, you need to listen on ```layoutchange``` event to get the layout info updated.
@@ -76,11 +68,11 @@ var displayHeight = videoElement.clientHeight;
 ```
 Then you can get the mixed stream layout info of pixel info:
 ```
-var region.left = videoElement.clientWidth * 0/2; 
-var region.right = region0.left + videoElement.clientWidth * 1/2;
-var region.top = videoElement.clientHeight * 0/2;
-var region.down = region0.top + videoElement.clientHeight * 1/2;
-regions.push(region);
+var position.left = videoElement.clientWidth * 0/2; 
+var position.right = region0.left + videoElement.clientWidth * 1/2;
+var position.top = videoElement.clientHeight * 0/2;
+var position.down = region0.top + videoElement.clientHeight * 1/2;
+positions.push(position);
 ```
 Get click cursor position by adding div click event listen as:
 ```
@@ -91,8 +83,8 @@ $(`#${elementID}`).click(function(e) {
    console.log("Click on position x:", x, " y:", y);
    //====================
    //Compare position with layout position and get the layout index of the clicking point
-   for ( var i in regions) {
-     if( x > regions[i].left && y < regions[i].top && x < region0.right && y > regions[i].down){
+   for ( var i in positions) {
+     if( x > positions[i].left && y < positions[i].top && x < position[i].right && y > position[i].down){
        index = i;
      }
    }   
