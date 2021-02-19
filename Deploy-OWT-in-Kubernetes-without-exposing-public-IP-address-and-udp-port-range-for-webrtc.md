@@ -41,12 +41,12 @@ Add a script ```startowt.sh``` in OWT docker image, in this script, it will acce
         - --portalip=portal_public_IP_address
         - --portalport=8080
 ```
-Then in webrtc_agent/agent.toml, ```stunport``` and ```stunserver``` items should be:
+Then in webrtc_agent/agent.toml, ```stunport``` and ```stunserver``` items should be replaced by ```startowt.sh```:
 ```
 stunport = 3478 #default: 0
 stunserver = "10.234.150.128" #default: ""
 ```
-in portal/portal.toml, ```ip_address``` and ```port``` items should be:
+in portal/portal.toml, ```ip_address``` and ```port``` items should be replaced by ```startowt.sh```:
 ```
 ip_address = "portal_public_IP_address" #default: ""
 # Port that the socket.io server listens at.
