@@ -1,3 +1,5 @@
+**There are some issues with this method, we are working on the solution, will update it in the future**
+
 When deploying OWT in Kubernetes, you may find it's hard to expose public IP address and so many UDP port range for webrtc agent. In this article we will introduce how to use a stun server to avoid configuring webrtc agent in Kubernetes.
 ## stun server
 We will use [coturn](https://github.com/coturn/coturn) to implement the stun/turn server. Suppose the public IP address for the server is  **10.234.150.128**, follow steps below to install coturn:
