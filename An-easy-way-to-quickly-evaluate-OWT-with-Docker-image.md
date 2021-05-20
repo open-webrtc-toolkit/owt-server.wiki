@@ -1,6 +1,6 @@
 In this article, we will introduce how to quickly evaluate OWT with Docker image in DockerHub.
 ## 1. Using Docker image in DockerHub.
-We have uploaded 5 OWT Docker images to DockerHub(based on latest 4.3.x release), including 4 OWT running environment images with OWT package inside and one OWT building environment with OWT 4.3.x source code inside: 
+We have uploaded 5 OWT Docker images to DockerHub(based on latest 5.0 release), including 4 OWT running environment images with OWT package inside and one OWT building environment with OWT 5.0 source code inside: 
  
 **OWT running environment images:**  
 [xeon-ubuntu1804-service-owt](https://hub.docker.com/r/openvisualcloud/xeon-ubuntu1804-service-owt): OWT ubuntu 18.04 docker image without hardware accelerating related software installed.  
@@ -9,7 +9,7 @@ We have uploaded 5 OWT Docker images to DockerHub(based on latest 4.3.x release)
 [xeone3-centos76-service-owt](https://hub.docker.com/r/openvisualcloud/xeone3-centos76-service-owt): OWT centos 7.6 docker image with hardware accelerating related software installed.
 
 **OWT building environment with OWT source code inside:**  
-[xeon-ubuntu1804-service-dev](https://hub.docker.com/r/openvisualcloud/xeon-ubuntu1804-service-dev): OWT ubuntu 18.04 docker image with necessary dependencies installed for building OWT package, OWT 4.3.x source code is included.
+[xeon-ubuntu1804-service-dev](https://hub.docker.com/r/openvisualcloud/xeon-ubuntu1804-service-dev): OWT ubuntu 18.04 docker image with necessary dependencies installed for building OWT package, OWT 5.0 source code is included.
 
 We will use **xeon-ubuntu1804-service-owt** image here to introduce how to quickly setup OWT server.
 ### 1.1 Pull OWT docker image
