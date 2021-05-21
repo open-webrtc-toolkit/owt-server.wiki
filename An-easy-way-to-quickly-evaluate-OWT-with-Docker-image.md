@@ -69,7 +69,7 @@ docker cp jquery-3.2.1.min.js owt:/home/owt/extras/basic_example/public/scripts/
 Then refresh Chrome tab and your local stream and subscribed remote forward stream will display on page.
 
 ## 1.3 Build OWT package 
-If you want to develop your own feature based on OWT source code, you can follow steps below to develop based on 4.3.x OWT source code:
+If you want to develop your own feature based on OWT source code, you can follow steps below to develop based on 5.0 OWT source code:
 ```
 docker pull openvisualcloud/xeon-ubuntu1804-service-dev
 docker run -itd --net=host --name=owtbuild openvisualcloud/xeon-ubuntu1804-service-dev bash
